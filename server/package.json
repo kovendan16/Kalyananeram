@@ -1,0 +1,49 @@
+{
+  "name": "kalyana-neram-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kalyana Neram matrimonial platform - API server",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "jest --runInBand",
+    "create-admin": "node scripts/create-admin.js",
+    "set-admin-password": "node scripts/set-admin-password.js",
+    "test-notify": "node scripts/test-notify.js",
+    "test-storage": "node scripts/test-storage.js",
+    "migrate-to-cloudinary": "node scripts/migrate-to-cloudinary.js",
+    "upload-default-avatars": "node scripts/upload-default-avatars.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 60000,
+    "setupFiles": [
+      "<rootDir>/tests/env.js"
+    ]
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "libphonenumber-js": "^1.13.17",
+    "mongoose": "^8.24.11",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6",
+    "web-push": "^3.6.7",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "mongodb-memory-server": "^10.4.3",
+    "supertest": "^7.3.2"
+  }
+}

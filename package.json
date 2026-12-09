@@ -1,0 +1,14 @@
+{
+  "name": "kalyana-neram",
+  "private": true,
+  "description": "Kalyana Neram matrimonial platform (MERN)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c red,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
