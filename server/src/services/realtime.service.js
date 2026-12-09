@@ -9,18 +9,38 @@
  * needs a shared channel (e.g. Redis pub/sub) so a push reaches whichever instance holds the connection.
  */
 const crypto = require('crypto');
+const env = require('../config/env');
 
 const TICKET_TTL_MS = 60 * 1000;
 const HEARTBEAT_MS = 25 * 1000;
-const tickets = new Map(); // ticket -> { userId, gender, exp }
+const usedTickets = new Map(); // ticket -> exp (best-effort replay guard for this instance)
 const clients = new Map(); // userId -> Set<{ res, gender }>
 
+// Tickets are signed rather than stored, so any server instance (e.g. on Vercel) can accept them.
+const sign = (body) => crypto.createHmac('sha256', `${env.jwt.accessSecret}:sse`).update(body).digest('base64url');
+
 function issueTicket(user, gender) {
+  const body = Buffer.from(JSON.stringify({ u: String(user._id), g: gender, e: Date.now() + TICKET_TTL_MS, n: crypto.randomBytes(9).toString('base64url') })).toString('base64url');
+  return `${body}.${sign(body)}`;
+}
+
+/** Returns { userId, gender, exp } for a valid, unexpired, unused ticket, otherwise null. */
+function redeemTicket(ticket) {
   const now = Date.now();
-  for (const [t, v] of tickets) if (v.exp < now) tickets.delete(t);
-  const ticket = crypto.randomBytes(24).toString('base64url');
-  tickets.set(ticket, { userId: String(user._id), gender, exp: now + TICKET_TTL_MS });
-  return ticket;
+  for (const [t, exp] of usedTickets) if (exp < now) usedTickets.delete(t);
+  const [body, sig] = String(ticket || '').split('.');
+  if (!body || !sig) return null;
+  const expected = sign(body);
+  if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+  let data;
+  try {
+    data = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+  } catch {
+    return null;
+  }
+  if (!data.e || data.e < now || usedTickets.has(ticket)) return null;
+  usedTickets.set(ticket, data.e);
+  return { userId: data.u, gender: data.g, exp: data.e };
 }
 
 function write(res, event) {
@@ -29,9 +49,8 @@ function write(res, event) {
 
 /** GET /notifications/stream?ticket=… */
 function stream(req, res) {
-  const entry = tickets.get(String(req.query.ticket || ''));
-  tickets.delete(String(req.query.ticket || ''));
-  if (!entry || entry.exp < Date.now()) return res.status(401).json({ error: { code: 'BAD_TICKET', message: 'Stream ticket invalid or expired.' } });
+  const entry = redeemTicket(req.query.ticket);
+  if (!entry) return res.status(401).json({ error: { code: 'BAD_TICKET', message: 'Stream ticket invalid or expired.' } });
 
   res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
   res.flushHeaders();

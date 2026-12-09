@@ -2,6 +2,7 @@ const { MatrimonialProfile, Notification } = require('../models');
 const realtime = require('./realtime.service');
 const alerts = require('./alert.service');
 const push = require('./push.service');
+const { background } = require('../utils/background');
 
 /** Public bits of a member for a live pop-up (no contact details). */
 async function memberSummary(userId) {
@@ -15,8 +16,8 @@ async function notify(user, actor, type) {
     await Notification.updateOne({ user, actor, type }, { $set: { createdAt: new Date(), readAt: null } }, { upsert: true });
     const member = await memberSummary(actor);
     if (member) realtime.push(user, { type: 'notification', kind: type, member, at: new Date() });
-    if (type === 'interest_received' || type === 'interest_accepted') alerts.alert(user, type, member); // SMS/email, not awaited
-    push.pushToUser(user, type, member); // browser push to the member's devices, not awaited
+    if (type === 'interest_received' || type === 'interest_accepted') background(alerts.alert(user, type, member), 'alert'); // SMS/email, not awaited
+    background(push.pushToUser(user, type, member), 'push'); // browser push to the member's devices, not awaited
   } catch (err) {
     console.warn(`[notify] ${type} failed: ${err.message}`);
   }
@@ -38,8 +39,8 @@ function announceNewProfile(profile) {
   const audience = profile.gender === 'male' ? 'female' : 'male';
   const member = { profileCode: profile.profileCode, displayName: profile.displayName, gender: profile.gender };
   realtime.pushToGender(audience, { type: 'notification', kind: 'new_profile', member, at: new Date() }, profile.user);
-  alerts.alertNewProfile(profile, member); // opted-in members only, not awaited
-  push.pushNewProfile(profile, member);
+  background(alerts.alertNewProfile(profile, member), 'alert'); // opted-in members only, not awaited
+  background(push.pushNewProfile(profile, member), 'push');
 }
 
 module.exports = { notify, retract, announceNewProfile };
