@@ -26,9 +26,9 @@ function UserMenu({ unread = 0, showBell = false }) {
   const navigate = useNavigate();
   return (
     <div className="flex shrink-0 items-center gap-3">
-      <InstallAppButton className="hidden 2xl:inline-flex" />
+      <InstallAppButton className="hidden min-[1700px]:inline-flex" />
       {showBell && <NotificationBell unread={unread} />}
-      <span className="hidden items-center gap-2.5 2xl:flex">
+      <span className="hidden items-center gap-2.5 min-[1700px]:flex">
         <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-maroon-500 to-maroon-700 font-display text-sm font-bold text-gold-200 ring-2 ring-gold-200">
           {initials(user?.fullName || '')}
         </span>
@@ -89,7 +89,7 @@ export function AppLayout() {
         Skip to content
       </a>
       <header className="sticky top-0 z-40 border-b border-gold-200/70 bg-[#fdf8f0]/95 backdrop-blur">
-        <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-[78px] max-w-[1640px] items-center justify-between gap-4 px-4 sm:px-6 xl:gap-6 xl:px-8 2xl:gap-10">
           <Link to="/dashboard" aria-label="Kalyana Neram home" className="flex shrink-0 items-center gap-3">
             <LogoMark className="size-12 sm:size-14" />
             <span className="leading-none">
@@ -97,13 +97,13 @@ export function AppLayout() {
               <span className="mt-0.5 hidden font-serif text-[13px] font-semibold whitespace-nowrap text-maroon-900/75 italic sm:block">Where Families Meet, Relationships Begin</span>
             </span>
           </Link>
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Main">
             {NAV.map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
                 className={({ isActive }) =>
-                  cx('rounded-xl px-3 py-2.5 text-[15px] font-medium whitespace-nowrap transition xl:px-3.5', isActive ? 'bg-maroon-600 text-white shadow-sm' : 'text-ink hover:text-maroon-600')
+                  cx('rounded-xl px-2.5 py-2.5 text-[15px] font-medium whitespace-nowrap transition 2xl:px-3.5', isActive ? 'bg-maroon-600 text-white shadow-sm' : 'text-ink hover:text-maroon-600')
                 }
               >
                 {n.label}
