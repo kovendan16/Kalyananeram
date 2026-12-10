@@ -71,11 +71,11 @@ function Header({ authed }) {
     <InstallBanner />
     <header className="relative z-20 bg-[#fdf8f0]">
       <Flower className="pointer-events-none absolute -top-6 left-3 hidden size-16 text-gold-300 md:block" petals={8} />
-      <div className="mx-auto flex h-[88px] max-w-[1480px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
-        <Link to="/" aria-label="Kalyana Neram home" className="flex items-center gap-3 lg:pl-10">
-          <LogoMark className="size-14 sm:size-[68px]" />
+      <div className="mx-auto flex h-[72px] max-w-[1480px] items-center justify-between gap-2 px-3 sm:h-[88px] sm:gap-4 sm:px-8 lg:px-12">
+        <Link to="/" aria-label="Kalyana Neram home" className="flex min-w-0 items-center gap-2 sm:gap-3 lg:pl-10">
+          <LogoMark className="size-10 sm:size-[68px]" />
           <span className="leading-none">
-            <span className="block font-display text-2xl font-bold text-maroon-600 sm:text-[2.15rem]">KalyanaNeram</span>
+            <span className="block font-display text-[1.05rem] font-bold text-maroon-600 min-[350px]:text-[1.15rem] min-[380px]:text-xl sm:text-[2.15rem]">KalyanaNeram</span>
             <span className="mt-1 hidden font-serif text-[15px] font-semibold text-maroon-900/80 italic sm:block">Where Families Meet, Relationships Begin</span>
           </span>
         </Link>
@@ -84,24 +84,24 @@ function Header({ authed }) {
             item(to, l, i === 0 ? 'rounded-xl bg-maroon-600 px-5 py-2.5 text-[15px] font-medium text-white shadow-sm' : 'px-3 py-2.5 text-[15px] font-medium text-maroon-900 transition hover:text-maroon-600')
           )}
         </nav>
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-4">
           <InstallAppButton className="hidden lg:inline-flex" />
           <LanguagePicker />
           {authed ? (
-            <Link to="/dashboard" className="rounded-xl bg-maroon-600 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-maroon-700">
+            <Link to="/dashboard" className="rounded-xl bg-maroon-600 px-3 py-2 text-sm font-semibold sm:px-5 sm:py-2.5 sm:text-[15px] text-white hover:bg-maroon-700">
               My Dashboard
             </Link>
           ) : (
             <>
-              <Link to="/login" className="rounded-xl border border-maroon-600/50 px-6 py-2.5 text-[15px] font-medium text-maroon-700 transition hover:bg-maroon-50">
+              <Link to="/login" className="hidden rounded-xl border border-maroon-600/50 px-3 py-2 text-sm font-medium sm:inline-block sm:px-6 sm:py-2.5 sm:text-[15px] text-maroon-700 transition hover:bg-maroon-50">
                 Login
               </Link>
-              <Link to="/register" className="rounded-xl bg-maroon-600 px-6 py-2.5 text-[15px] font-semibold text-white shadow-sm transition hover:bg-maroon-700">
+              <Link to="/register" className="rounded-xl bg-maroon-600 px-3 py-2 text-sm font-semibold text-white shadow-sm sm:px-6 sm:py-2.5 sm:text-[15px] transition hover:bg-maroon-700">
                 Register
               </Link>
             </>
           )}
-          <button className="rounded-lg p-2 text-maroon-700 xl:hidden" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="Menu">
+          <button className="rounded-lg p-1.5 text-maroon-700 sm:p-2 xl:hidden" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="Menu">
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
               <path d={menu ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} strokeLinecap="round" />
             </svg>
@@ -111,6 +111,14 @@ function Header({ authed }) {
       {menu && (
         <nav className="border-t border-gold-200 bg-[#fdf8f0] px-4 py-2 xl:hidden" aria-label="Main mobile">
           {nav.map(([to, l]) => item(to, l, 'block rounded-lg px-3 py-2.5 font-medium text-maroon-900 hover:bg-maroon-50'))}
+          {!authed && (
+            <Link to="/login" className="mt-1 block rounded-lg border border-maroon-600/40 px-3 py-2.5 text-center font-semibold text-maroon-700 hover:bg-maroon-50 sm:hidden">
+              Login
+            </Link>
+          )}
+          <div className="mt-2 flex justify-center sm:hidden">
+            <InstallAppButton />
+          </div>
         </nav>
       )}
     </header>

@@ -29,7 +29,9 @@ export function InstallAppButton({ className, variant = 'outline', label = 'Inst
         type="button"
         onClick={() => (state === 'prompt' ? promptInstall() : setIosHelp(true))}
         className={cx(
-          'inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[15px] font-medium whitespace-nowrap transition',
+          // a caller's "hidden md:inline-flex" must win, so only add the default display when none is given
+          /(^|\s)hidden(\s|$)/.test(className || '') ? '' : 'inline-flex',
+          'shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[15px] font-medium whitespace-nowrap transition',
           variant === 'solid' ? 'bg-gold-400 text-maroon-900 shadow-sm hover:bg-gold-300' : 'border border-gold-400 text-maroon-700 hover:bg-gold-50',
           className
         )}
