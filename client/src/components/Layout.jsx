@@ -57,7 +57,7 @@ export function AppLayout() {
   }, [profile?.isPublished]);
   useEffect(() => {
     if (!profile?.isPublished) return undefined;
-    const refresh = () => api.get('/notifications/summary').then((r) => setCounts(r.data)).catch(() => {});
+    const refresh = () => api.get('/notifications/summary', { silent: true }).then((r) => setCounts(r.data)).catch(() => {});
     refresh();
     const timer = setInterval(refresh, 60000); // new shortlists / interests show up within a minute
     window.addEventListener(NOTIFICATIONS_CHANGED, refresh);

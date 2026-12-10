@@ -43,13 +43,22 @@ export function Spinner({ className = 'size-6' }) {
   );
 }
 
+/** Branded loader for whole pages: pulsing logo + sliding gold bar (same look as the startup splash). */
 export function PageLoader({ label = 'Loading…' }) {
   return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-maroon-600" role="status">
-      <Spinner className="size-8" />
+    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4" role="status" aria-live="polite">
+      <img src="/logo-mark.png" alt="" aria-hidden="true" className="size-16 animate-[kn-pulse_1.6s_ease-in-out_infinite] object-contain motion-reduce:animate-none" />
+      <span className="relative block h-[3px] w-32 overflow-hidden rounded-full bg-gold-100">
+        <span className="absolute inset-y-0 left-0 w-2/5 animate-[kn-slide_1.1s_ease-in-out_infinite] rounded-full bg-gold-400 motion-reduce:animate-none" />
+      </span>
       <span className="text-sm text-maroon-900/60">{label}</span>
     </div>
   );
+}
+
+/** Grey placeholder block that shimmers while content loads. */
+export function Skeleton({ className }) {
+  return <span aria-hidden="true" className={cx('block animate-pulse rounded-lg bg-maroon-900/[.07]', className)} />;
 }
 
 /** Label + control + hint/error wiring with proper aria attributes. */

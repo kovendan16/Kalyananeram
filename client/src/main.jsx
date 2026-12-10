@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { OptionsProvider } from './context/OptionsContext';
 import App from './App';
+import { TopProgress } from './components/TopProgress';
 import './index.css';
 import { initPwa } from './lib/pwa';
 
@@ -11,6 +12,7 @@ initPwa();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <TopProgress />
     <BrowserRouter>
       <OptionsProvider>
         <AuthProvider>

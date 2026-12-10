@@ -74,3 +74,12 @@
   body.printing-horoscope .no-print { display: none !important; }
   @page { size: A4; margin: 12mm; }
 }
+
+/* Loading animations (page loader, splash, top progress bar) */
+@keyframes kn-pulse {
+  50% { transform: scale(0.94); opacity: 0.75; }
+}
+@keyframes kn-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}

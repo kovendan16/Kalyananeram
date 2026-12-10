@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api, { errorMessage, fieldErrors } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
-import { Alert, Button, Modal, PasswordInput, TextInput, Toggle } from '../components/ui';
+import { Alert, Button, Modal, PageLoader, PasswordInput, TextInput, Toggle } from '../components/ui';
 import { PreferencesForm } from '../components/ProfileForms';
 import { ContactVerify } from '../components/ContactVerify';
 import { PushSettingsRow } from '../components/PushToggle';
@@ -296,7 +296,7 @@ export function PreferencesPage() {
   useEffect(() => {
     api.get('/profile/me').then((r) => setData(r.data));
   }, []);
-  if (!data) return null;
+  if (!data) return <PageLoader label="Loading your preferences…" />;
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>

@@ -3,7 +3,7 @@
  * Privacy: API responses (profiles, contacts, notifications) and member photos are NEVER cached.
  * Only the app shell (hashed /assets files, icons, default pictures) is cached.
  */
-const VERSION = 'kn-v2';
+const VERSION = 'kn-v3';
 const SHELL = ['/offline.html', '/icons/icon-192.png', '/icons/icon-512.png', '/default-male.png', '/default-female.png', '/favicon.png'];
 
 self.addEventListener('install', (event) => {

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { startLoading } from './loading';
 
 // Access token lives in memory only (not localStorage) to limit XSS exposure.
 // The refresh token is an httpOnly cookie the browser sends to /api/auth automatically.
@@ -12,8 +13,23 @@ const api = axios.create({ baseURL: '/api', withCredentials: true, headers: CLIE
 
 api.interceptors.request.use((cfg) => {
   if (accessToken) cfg.headers.Authorization = `Bearer ${accessToken}`;
+  // Drives the top progress bar. Background polls pass { silent: true } so the bar doesn't blink every minute.
+  if (!cfg.silent) cfg._stopLoading = startLoading();
   return cfg;
 });
+
+// Registered first so it runs before the refresh-retry handler below (a retry starts its own loading).
+const stopLoading = (cfg) => cfg?._stopLoading?.();
+api.interceptors.response.use(
+  (r) => {
+    stopLoading(r.config);
+    return r;
+  },
+  (err) => {
+    stopLoading(err.config);
+    return Promise.reject(err);
+  }
+);
 
 let refreshing = null;
 const doRefresh = () => axios.post('/api/auth/refresh', null, { withCredentials: true, headers: CLIENT_HEADER });
