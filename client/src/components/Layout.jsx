@@ -89,7 +89,7 @@ export function AppLayout() {
         Skip to content
       </a>
       <header className="sticky top-0 z-40 border-b border-gold-200/70 bg-[#fdf8f0]/95 backdrop-blur">
-        <div className="mx-auto flex h-[78px] max-w-[1640px] items-center justify-between gap-4 px-4 sm:px-6 xl:gap-6 xl:px-8 2xl:gap-10">
+        <div className="flex h-[78px] w-full items-center justify-between gap-4 px-4 sm:px-6 xl:gap-6 xl:px-8 2xl:gap-10 2xl:px-10">
           <Link to="/dashboard" aria-label="Kalyana Neram home" className="flex shrink-0 items-center gap-3">
             <LogoMark className="size-12 sm:size-14" />
             <span className="leading-none">
