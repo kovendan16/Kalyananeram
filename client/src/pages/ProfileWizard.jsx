@@ -215,7 +215,9 @@ export default function ProfileWizard() {
           )}
 
           <p className="mt-8 text-sm text-ink/55">
-            Your details are only shared as your privacy settings allow. By continuing you agree to our <span className="text-maroon-600">Terms</span> and <span className="text-maroon-600">Privacy Policy</span>.
+            Your details are only shared as your privacy settings allow. By continuing you agree to our{' '}
+            <a href="/terms" target="_blank" rel="noopener" className="text-maroon-600 underline">Terms</a> and{' '}
+            <a href="/privacy" target="_blank" rel="noopener" className="text-maroon-600 underline">Privacy Policy</a>.
           </p>
         </section>
       </div>

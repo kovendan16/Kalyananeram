@@ -177,7 +177,11 @@ export function Footer() {
           © {new Date().getFullYear()} Kalyana Neram · <span className="font-tamil">கல்யாண நேரம்</span>
         </span>
         <span className="flex flex-wrap items-center justify-center gap-3">
-          <span>Your contact details are never shown without your permission.</span>
+          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-cream/90" aria-label="Legal">
+            <Link to="/terms" className="hover:underline">Terms of Use</Link>
+            <Link to="/privacy" className="hover:underline">Privacy Policy</Link>
+            <Link to="/disclaimer" className="hover:underline">Disclaimer</Link>
+          </nav>
           <InstallAppButton className="border-gold-300 text-gold-200 hover:bg-white/10" />
         </span>
       </div>

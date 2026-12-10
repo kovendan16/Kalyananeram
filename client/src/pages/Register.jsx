@@ -67,7 +67,7 @@ export default function Register() {
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput label="Full name" required autoComplete="name" {...bind('fullName')} error={errors.fullName} />
-          <TextInput label="Date of birth" required type="date" max={maxDobForAdult()} {...bind('dob')} error={errors.dob} hint="You must be 18 or older" />
+          <TextInput label="Date of birth" required type="date" max={maxDobForAdult(v.gender)} {...bind('dob')} error={errors.dob} hint={v.gender === 'male' ? 'Grooms must be 21 or older' : 'Must be 18 or older (21 for grooms)'} />
           <TextInput label="Email (optional)" type="email" autoComplete="email" {...bind('email')} error={errors.email} hint="No email? Leave it blank — you can log in with your mobile number." />
           <Field label="Mobile number" required error={errors.mobile}>
             {(a) => (
@@ -106,7 +106,10 @@ export default function Register() {
         <label className="flex items-start gap-3 text-sm text-maroon-900/75">
           <input type="checkbox" className="mt-0.5 size-4 accent-maroon-600" checked={v.acceptTerms} onChange={(e) => setV((s) => ({ ...s, acceptTerms: e.target.checked }))} />
           <span>
-            I confirm the details are true, the person is 18 or older and looking to marry, and I agree to the Terms of Use and Privacy Policy, including processing of my data to provide matchmaking.
+            I confirm the details are true, the person has reached the legal age of marriage (21 for men, 18 for women) and is looking to marry, and I agree to the{' '}
+            <a href="/terms" target="_blank" rel="noopener" className="font-medium text-maroon-700 underline">Terms of Use</a> and{' '}
+            <a href="/privacy" target="_blank" rel="noopener" className="font-medium text-maroon-700 underline">Privacy Policy</a>, including processing of my data to provide matchmaking. Please also read our{' '}
+            <a href="/disclaimer" target="_blank" rel="noopener" className="font-medium text-maroon-700 underline">Disclaimer</a>.
             {errors.acceptTerms && <span className="block text-red-600">{errors.acceptTerms}</span>}
           </span>
         </label>

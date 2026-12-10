@@ -81,7 +81,7 @@ export function AddMemberModal({ onClose, onCreated }) {
         <SelectInput label="Registered by" required options={Object.entries(CREATED_BY).map(([value, label]) => ({ value, label }))} {...bind('profileCreatedBy')} />
         <TextInput label="Full name" required {...bind('fullName')} />
         <div className="grid grid-cols-2 gap-3">
-          <TextInput label="Date of birth" type="date" required max={maxDobForAdult()} {...bind('dob')} />
+          <TextInput label="Date of birth" type="date" required max={maxDobForAdult(v.gender)} {...bind('dob')} />
           <fieldset>
             <legend className="mb-1.5 block text-sm font-medium text-maroon-900/80">
               Gender <span className="text-maroon-500">*</span>

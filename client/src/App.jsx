@@ -57,6 +57,7 @@ const MyReports = page(() => import('./pages/MyReports'));
 const Saved = page(() => import('./pages/Saved'), 'default', { preload: true });
 const Interests = page(() => import('./pages/Interests'), 'default', { preload: true });
 const ComingSoon = page(() => import('./pages/ComingSoon'));
+const Legal = page(() => import('./pages/Legal'));
 const AdminLayout = page(() => import('./components/admin/AdminLayout'), 'AdminLayout');
 const AdminLogin = page(() => import('./pages/admin/AdminLogin'));
 const AdminDashboard = page(() => import('./pages/admin/AdminDashboard'));
@@ -108,6 +109,9 @@ export default function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/horoscope" element={el(ComingSoon, { page: 'horoscope' })} />
       <Route path="/membership" element={el(ComingSoon, { page: 'membership' })} />
+      <Route path="/terms" element={el(Legal, { doc: 'terms' })} />
+      <Route path="/privacy" element={el(Legal, { doc: 'privacy' })} />
+      <Route path="/disclaimer" element={el(Legal, { doc: 'disclaimer' })} />
       <Route element={<GuestOnly />}>
         <Route path="/register" element={el(Register)} />
         <Route path="/verify" element={el(VerifyOtp)} />

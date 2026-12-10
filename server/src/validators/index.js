@@ -39,8 +39,12 @@ const dob = z
 const identifier = z.string().trim().min(3).max(120);
 const otpCode = z.string().trim().regex(/^\d{6}$/, 'Enter the 6-digit code');
 
-const auth = {
-  register: z.object({
+/** Legal minimum age of marriage in India (Prohibition of Child Marriage Act, 2006): 21 for men, 18 for women. */
+const marriageAge = (d, ctx) => {
+  if (d.gender === 'male' && d.dob && ageFromDob(d.dob) < 21) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['dob'], message: 'Grooms must be at least 21 years old (legal age of marriage)' });
+};
+
+const registerFields = z.object({
     fullName: str(80).min(2, 'Enter your full name'),
     // Optional: some members don't use email. Mobile is always required.
     email: z
@@ -58,7 +62,10 @@ const auth = {
     profileCreatedBy: enumOf(O.PROFILE_CREATED_BY),
     physicalStatus: z.enum(O.PHYSICAL_STATUSES).default('normal'),
     acceptTerms: z.literal(true, { errorMap: () => ({ message: 'Please accept the terms to continue' }) }),
-  }),
+});
+
+const auth = {
+  register: registerFields.superRefine(marriageAge),
   verifyOtp: z.object({ identifier, channel: z.enum(['email', 'mobile']), code: otpCode }),
   resendOtp: z.object({ identifier, channel: z.enum(['email', 'mobile']) }),
   sendVerifyCode: z.object({ channel: z.enum(['email', 'mobile']) }),
@@ -303,9 +310,12 @@ const admin = {
     .refine((b) => b.action === 'suspend' || b.durationDays === undefined, { message: 'Duration only applies to suspensions', path: ['durationDays'] }),
   deleteUser: z.object({ reason }),
   // Assisted registration: same details as self-registration; password optional (generated if empty).
-  createMember: auth.register.omit({ password: true, acceptTerms: true }).extend({
-    password: password.optional().or(z.literal('').transform(() => undefined)),
-  }),
+  createMember: registerFields
+    .omit({ password: true, acceptTerms: true })
+    .extend({
+      password: password.optional().or(z.literal('').transform(() => undefined)),
+    })
+    .superRefine(marriageAge),
   // Staff corrections. Contact changes are NOT marked verified (nothing was checked).
   editUser: z.object({
     reason,

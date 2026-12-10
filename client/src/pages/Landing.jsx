@@ -388,7 +388,14 @@ export default function Landing() {
               © {new Date().getFullYear()} Kalyana Neram · <span className="font-tamil">கல்யாண நேரம்</span>
             </span>
           </span>
-          <span className="text-cream/75">Your contact details are never shown without your permission.</span>
+          <span className="flex flex-col items-center gap-1.5 text-cream/75 sm:items-end">
+            <span>Your contact details are never shown without your permission.</span>
+            <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-cream/90" aria-label="Legal">
+            <Link to="/terms" className="hover:underline">Terms of Use</Link>
+            <Link to="/privacy" className="hover:underline">Privacy Policy</Link>
+            <Link to="/disclaimer" className="hover:underline">Disclaimer</Link>
+          </nav>
+          </span>
         </div>
       </footer>
     </div>

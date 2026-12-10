@@ -8,6 +8,7 @@ const { purgeAccount } = require('../services/account.service');
 const { assertNotBanned } = require('../services/ban.service');
 const { RELIGIONS } = require('../constants/options');
 const { AppError, isEmail, normalizeEmail, normalizeMobile, maskEmail, maskMobile } = require('../utils');
+const { TERMS_VERSION } = require('../constants/legal');
 
 const BCRYPT_ROUNDS = env.isTest ? 4 : 12;
 const MAX_FAILED_LOGINS = 5;
@@ -85,6 +86,7 @@ exports.register = async (req, res) => {
     community: d.community,
     location: d.location,
     profileCreatedBy: d.profileCreatedBy,
+    consent: { termsVersion: TERMS_VERSION, acceptedAt: new Date() },
   });
 
   await MatrimonialProfile.create({

@@ -90,9 +90,10 @@ export const initials = (name = '') =>
     .map((s) => s[0].toUpperCase())
     .join('');
 
-export const maxDobForAdult = () => {
+/** Latest allowed date of birth: legal age of marriage in India is 21 for men, 18 for women. */
+export const maxDobForAdult = (gender) => {
   const d = new Date();
-  d.setFullYear(d.getFullYear() - 18);
+  d.setFullYear(d.getFullYear() - (gender === 'male' ? 21 : 18));
   return d.toISOString().slice(0, 10);
 };
 

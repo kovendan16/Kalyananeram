@@ -43,6 +43,8 @@ const userSchema = new Schema(
       push: { type: Boolean, default: true }, // browser push (only to devices the member enabled)
       pushNewProfiles: { type: Boolean, default: false },
     },
+    // Proof of consent (DPDP Act 2023): which Terms/Privacy version was accepted, and when.
+    consent: { termsVersion: String, acceptedAt: Date },
     smsDay: String, // YYYY-MM-DD of smsCount
     smsCount: { type: Number, default: 0 },
 

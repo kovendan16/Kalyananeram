@@ -11,6 +11,21 @@ describe('registration', () => {
     expect(res.body.error.details.fields.dob).toMatch(/18/);
   });
 
+  test('legal age of marriage: grooms must be 21, brides 18', async () => {
+    const res = await api().post('/api/auth/register').send(registration({ gender: 'male', dob: dobForAge(20) })).expect(422);
+    expect(res.body.error.details.fields.dob).toMatch(/21/);
+    await api().post('/api/auth/register').send(registration({ gender: 'male', dob: dobForAge(22) })).expect(201);
+    await api().post('/api/auth/register').send(registration({ gender: 'female', dob: dobForAge(19) })).expect(201);
+  });
+
+  test('records which terms version was accepted, and when', async () => {
+    const data = registration();
+    await api().post('/api/auth/register').send(data).expect(201);
+    const user = await User.findOne({ email: data.email }).lean();
+    expect(user.consent.termsVersion).toBe(require('../src/constants/legal').TERMS_VERSION);
+    expect(Date.now() - new Date(user.consent.acceptedAt).getTime()).toBeLessThan(60000);
+  });
+
   test('rejects weak passwords, bad mobile, missing consent', async () => {
     const res = await api()
       .post('/api/auth/register')
